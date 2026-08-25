@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parquímetro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Parquímetro EBAC</h1>
+    <h2 id="valHora">Valor por hora: R$ 0,00</h2>
+
+    <input type="number" id="valorPagamento" placeholder="valor de Pagamento">
+    <button onclick="parquímetro.pagar()">Pagar</button>
+
+    <input type="number" id="valorTempo" placeholder="valor do Tempo">
+    <button onclick="parquímetro.pagar()">Informe o tempo utilizado</button>
+
+    <input type="number" id="valorTroco" placeholder="valor de troco">
+    <button onclick="parquímetro.troco()">Troco</button>
+    
+    <script src="script.js"></script>
+</body>
+</html>
