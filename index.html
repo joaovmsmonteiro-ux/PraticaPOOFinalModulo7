@@ -7,18 +7,48 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Parquímetro EBAC</h1>
-    <h2 id="valHora">Valor por hora: R$ 0,00</h2>
+    <header>
+        <h1>Parquímetro EBAC</h1>
+    </header>
+    <main>
+        <section id="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Valor</th>
+                        <th>Tempo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>R$ 1,00</td>
+                        <td>30 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>R$ 1,75</td>
+                        <td>60 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>R$ 3,00</td>
+                        <td>120 minutos</td>
+                    </tr>
+                </tbody>
+            </table>    
+        </section>
+        <section id="campo">
+            <h2 id="valHora">Valor por hora: R$ 0,00</h2>
 
-    <input type="number" id="valorPagamento" placeholder="valor de Pagamento">
-    <button onclick="parquímetro.pagar()">Pagar</button>
+            <input type="number" id="valorPagamento" placeholder="valor de Pagamento">
+            <button onclick="parquímetro.pagar()">Pagar</button>
 
-    <input type="number" id="valorTempo" placeholder="valor do Tempo">
-    <button onclick="parquímetro.pagar()">Informe o tempo utilizado</button>
+            <input type="number" id="valorTempo" placeholder="valor do Tempo">
+            <button onclick="parquímetro.pagar()">Informe o tempo utilizado</button>
 
-    <input type="number" id="valorTroco" placeholder="valor de troco">
-    <button onclick="parquímetro.troco()">Troco</button>
+            <!--<input type="number" id="valorTroco" placeholder="valor de troco">  
+            <button onclick="parquímetro.troco()">Troco</button>-->
     
-    <script src="script.js"></script>
+            <script src="script.js"></script>
+        </section>
+    </main>
 </body>
 </html>

@@ -27,10 +27,13 @@ valor = 5, valor digitado durou 120 minutos, houve troco de 2 reais!
 class Parquimetro{
     constructor(){
         this.pagamento = 0;//Toda o parquímetro, sempre iniciará com R$ 0,00 no valor de seu pagamento. 
-        this.tempo = 0;//Toda o parquímetro, sempre iniciará com R$ 0,00 no valor de tempo. 
+        this.tempo = 0;//Toda o parquímetro, sempre iniciará com R$ 0,00 no valor de tempo.         
         this.periodo1 = 30;
         this.periodo2 = 60;
         this.periodo3 = 120;
+        this.precoPeriodo1 = 1.00;
+        this.precoPeriodo2 = 1.75;
+        this.precoPeriodo3 = 2.00;
     }
 
     //Métodos
@@ -49,12 +52,22 @@ class Parquimetro{
         } 
     }
 
-    troco(){
-        //Mostrar o valor 
+    troco(valor){
+        if(this.pagamento > this.precoPeriodo1){
+            troco = this.pagamento - this.precoPeriodo1;
+        }
+        if(this.pagamento > this.precoPeriodo2){
+            troco = this.pagamento - this.precoPeriodo1;
+        }
+        if(this.pagamento > this.precoPeriodo3){
+            troco = this.pagamento - this.precoPeriodo3;
+        }
     }
-
-
-
-
-
 }
+
+class displayParquimetro(){
+    
+}
+
+//Mostrar o valor 
+//        const valorTroco = parseFloat(document.getElementById("valorTroco").value)
