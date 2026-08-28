@@ -36,19 +36,13 @@
             </table>    
         </section>
         <section id="campo">
-            <h2 id="valHora">Valor por hora: R$ 0,00</h2>
-
+            <h1>Digite um valor do pagamento:</h1>
+            <h1 id="pagamento">Valor que pagará: R$ 0,00</h1>
+            
             <input type="number" id="valorPagamento" placeholder="valor de Pagamento">
-            <button onclick="parquímetro.pagar()">Pagar</button>
-
-            <input type="number" id="valorTempo" placeholder="valor do Tempo">
-            <button onclick="parquímetro.pagar()">Informe o tempo utilizado</button>
-
-            <!--<input type="number" id="valorTroco" placeholder="valor de troco">  
-            <button onclick="parquímetro.troco()">Troco</button>-->
-    
-            <script src="script.js"></script>
+            <button onclick="displayParquimetro.depositarPagamento()">Pagar</button>
         </section>
     </main>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -18,56 +18,75 @@ valor = 5, valor digitado durou 120 minutos, houve troco de 2 reais!
 */
 
 
-
 //Organização de Classes
 
 //1 - Classe Parquímetro: 
 
     //A - Responsável por manipular o pagamento do parquímetro
 class Parquimetro{
-    constructor(){
-        this.pagamento = 0;//Toda o parquímetro, sempre iniciará com R$ 0,00 no valor de seu pagamento. 
-        this.tempo = 0;//Toda o parquímetro, sempre iniciará com R$ 0,00 no valor de tempo.         
-        this.periodo1 = 30;
-        this.periodo2 = 60;
-        this.periodo3 = 120;
-        this.precoPeriodo1 = 1.00;
-        this.precoPeriodo2 = 1.75;
-        this.precoPeriodo3 = 2.00;
+    //paremetros
+    constructor(){        
+        this.pagamento = 0;//Toda o parquímetro, sempre iniciará com R$ 0,00 no valor de seu pagamento.         
     }
 
-    //Métodos
-    pagar(valor){
-        this.pagamento += valor;
-        this.tempo += valor;
+    //metodos
+    depositarPagamento(valor){
+        this.pagamento = valor;
     }
 
-    checaTempo(valor){    
-        if(this.tempo < this.periodo1 || this.tempo == this.periodo1){
-            checaTempo = (this.tempo * valor) / this.periodo1;
-        }else if(this.tempo < this.periodo2 || this.tempo == this.periodo2){
-            checaTempo = (this.tempo * valor) / this.periodo2;
-        }else if(this.tempo < this.periodo3 || this.tempo == this.periodo3){
-            checaTempo = (this.tempo * valor) / this.periodo3;
-        } 
+    calcularTempo_Troco(valor){
+        if(isNaN(valor) || valor <= 1.00){
+            return "Valor insuficiente. O valor mínimo é R$ 1,00.";
+        }
+
+        let tempo = 0;
+        let troco = 0;
+
+        
+
     }
 
-    troco(valor){
-        if(this.pagamento > this.precoPeriodo1){
-            troco = this.pagamento - this.precoPeriodo1;
-        }
-        if(this.pagamento > this.precoPeriodo2){
-            troco = this.pagamento - this.precoPeriodo1;
-        }
-        if(this.pagamento > this.precoPeriodo3){
-            troco = this.pagamento - this.precoPeriodo3;
-        }
-    }
+   
+
+
+
+
+
+
+
 }
 
-class displayParquimetro(){
-    
-}
+class displayParquimetro{
+    //parametros
+    constructor(dados){
+        this.dados = dados;
+    }
 
-//Mostrar o valor 
-//        const valorTroco = parseFloat(document.getElementById("valorTroco").value)
+    //metodos
+    depositarPagamento(){
+        const valorPagamento = parseFloat(document.getElementById("valorPagamento").value)
+        
+        this.dados.depositarPagamento(valorPagamento);
+
+        this.mostrarSaldo(this.dados.pagamento);
+    }
+
+    mostrarSaldo(pagamento){
+        document.getElementById("pagamento").textContent = `Pagamento: R$ ${pagamento.toFixed(2)}`;
+        document.getElementById("valorPagamento").value = '';
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
